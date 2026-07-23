@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raqamli Ta'lim Resurslari — Bilimga eltuvchi raqamli yo'l</title>
+<meta name="description" content="Raqamli Ta'lim Resurslari — dasturlash, matematika, tillar, biznes va yana o'nlab sohalar bo'yicha onlayn kurslar platformasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============ TOKENS ============ */
+:root{
+  --paper:#EEF1F4;
+  --paper-2:#E4E9EE;
+  --ink:#1B2A4A;
+  --ink-soft:#4A5773;
+  --line:#D3DAE2;
+  --amber:#F5B700;
+  --amber-ink:#7A5B00;
+  --teal:#12A594;
+  --teal-ink:#0B4E47;
+  --coral:#FF6B6B;
+  --coral-ink:#8C2E2E;
+  --white:#FFFFFF;
+  --shadow: 0 10px 30px rgba(27,42,74,0.10);
+  --shadow-sm: 0 4px 14px rgba(27,42,74,0.08);
+  --radius: 14px;
+  --display: 'Fraunces', serif;
+  --body: 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --hand: 'Caveat', cursive;
+  --maxw: 1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+body{
+  margin:0;
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+ul{margin:0; padding:0; list-style:none;}
+h1,h2,h3,h4{font-family:var(--display); margin:0; line-height:1.12; font-weight:600;}
+p{margin:0;}
+button{font-family:inherit; cursor:pointer;}
+input{font-family:inherit;}
+:focus-visible{outline:3px solid var(--teal); outline-offset:3px;}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--teal-ink);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{content:""; width:20px; height:2px; background:var(--amber); display:inline-block;}
+.section{padding:96px 0;}
+.section-head{max-width:640px; margin-bottom:56px;}
+.section-head h2{font-size:clamp(30px,4vw,42px); margin-top:14px;}
+.section-head p{margin-top:16px; color:var(--ink-soft); font-size:17px;}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:14px 26px; border-radius:999px; font-weight:600; font-size:15px;
+  border:2px solid transparent; transition:transform .15s ease, box-shadow .15s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--ink); color:var(--paper); box-shadow:var(--shadow-sm);}
+.btn-primary:hover{box-shadow:var(--shadow);}
+.btn-ghost{background:transparent; color:var(--ink); border-color:var(--ink);}
+.btn-amber{background:var(--amber); color:var(--amber-ink); box-shadow:var(--shadow-sm);}
+
+/* handwritten sticky note */
+.sticky{
+  font-family:var(--hand);
+  font-weight:700;
+  font-size:20px;
+  color:var(--amber-ink);
+  position:absolute;
+  transform:rotate(-6deg);
+}
+.sticky svg{position:absolute; left:-34px; top:2px; width:26px; height:26px;}
+
+/* ============ CSS ART (replaces photos) ============ */
+.art{
+  position:relative; overflow:hidden;
+  background:linear-gradient(135deg, var(--a1,var(--teal)), var(--a2,var(--teal-ink)));
+}
+.art::before,.art::after{
+  content:""; position:absolute; border-radius:50%; filter:blur(26px); opacity:.5;
+  animation:blobfloat 10s ease-in-out infinite;
+}
+.art::before{width:60%; height:60%; background:var(--a3,#fff); top:-18%; left:-14%;}
+.art::after{width:42%; height:42%; background:var(--a4,#fff); bottom:-14%; right:-10%; animation-delay:-5s; animation-duration:12s;}
+.art-icon{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:1;}
+.art-icon svg{width:32%; height:32%; color:rgba(255,255,255,.94); filter:drop-shadow(0 6px 14px rgba(0,0,0,.18)); animation:iconpulse 5s ease-in-out infinite;}
+@keyframes blobfloat{
+  0%,100%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(7%,-9%) scale(1.16);}
+}
+@keyframes iconpulse{
+  0%,100%{transform:scale(1); opacity:.94;}
+  50%{transform:scale(1.06); opacity:1;}
+}
+.avatar{
+  border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-weight:600; color:#fff; letter-spacing:.02em;
+  background:linear-gradient(135deg, var(--a1,var(--teal)), var(--a2,var(--teal-ink)));
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:sticky; top:0; z-index:50;
+  background:rgba(238,241,244,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav .wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:19px;}
+.logo-mark{width:34px; height:34px; border-radius:9px; background:var(--ink); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.logo-mark svg{width:18px; height:18px;}
+.nav-links{display:flex; align-items:center; gap:6px;}
+.nav-links a{
+  padding:10px 14px; border-radius:999px; font-size:14.5px; font-weight:500; color:var(--ink-soft);
+  border-bottom:2px solid transparent;
+  transition:color .15s ease, background .15s ease;
+}
+.nav-links a:hover{color:var(--ink); background:var(--paper-2);}
+.nav-cta{display:flex; align-items:center; gap:12px;}
+.nav-toggle{display:none; background:none; border:none; padding:8px;}
+.nav-toggle svg{width:26px; height:26px;}
+
+@media (max-width:920px){
+  .nav-links{
+    position:fixed; inset:76px 0 0 0; background:var(--paper); flex-direction:column; align-items:stretch;
+    padding:18px 28px; gap:2px; transform:translateY(-8px); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+    border-top:1px solid var(--line);
+  }
+  .nav-links.open{opacity:1; transform:translateY(0); pointer-events:auto;}
+  .nav-links a{padding:14px 10px; border-bottom:1px solid var(--line); border-radius:0;}
+  .nav-toggle{display:block;}
+  .nav-cta .btn-ghost{display:none;}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  padding:70px 0 100px;
+  overflow:hidden;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 38px, var(--line) 38px 39px),
+    var(--paper);
+}
+.hero-spiral{
+  position:absolute; left:0; top:0; bottom:0; width:34px;
+  display:flex; flex-direction:column; align-items:center; justify-content:space-evenly;
+}
+.hero-spiral span{width:16px; height:16px; border-radius:50%; border:3px solid var(--paper-2); background:var(--paper); box-shadow: inset 0 0 0 2px var(--line);}
+.hero .wrap{position:relative; padding-left:56px;}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;}
+.hero h1{font-size:clamp(38px,5.4vw,60px); letter-spacing:-.01em;}
+.hero h1 em{font-style:italic; color:var(--teal-ink); position:relative; white-space:nowrap;}
+.hero h1 em::after{
+  content:""; position:absolute; left:-3px; right:-3px; bottom:4px; height:12px; background:var(--amber);
+  z-index:-1; opacity:.55; border-radius:2px;
+}
+.hero-lede{margin-top:22px; font-size:18px; color:var(--ink-soft); max-width:480px;}
+.hero-cta{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+.hero-stats{display:flex; gap:34px; margin-top:52px; flex-wrap:wrap;}
+.hero-stats .stat b{display:block; font-family:var(--mono); font-size:26px; font-weight:600;}
+.hero-stats .stat span{font-size:13px; color:var(--ink-soft);}
+
+.hero-art{position:relative;}
+.hero-photo-main{
+  border-radius:20px; overflow:hidden; box-shadow:var(--shadow); border:6px solid var(--white);
+  transform:rotate(1.5deg); height:380px;
+}
+.hero-photo-2{
+  position:absolute; width:150px; bottom:-38px; left:-36px; border-radius:14px; overflow:hidden;
+  border:5px solid var(--white); box-shadow:var(--shadow-sm); transform:rotate(-7deg); height:110px;
+}
+.hero-badge{
+  position:absolute; top:-22px; right:12px; background:var(--white); border-radius:14px; padding:12px 16px;
+  box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:10px; transform:rotate(-3deg);
+}
+.hero-badge svg{width:22px; height:22px; color:var(--amber-ink);}
+.hero-badge b{display:block; font-family:var(--mono); font-size:15px;}
+.hero-badge span{font-size:11.5px; color:var(--ink-soft);}
+.hero-note{right:-8px; top:60px;}
+
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr; gap:76px;}
+  .hero .wrap{padding-left:40px;}
+  .hero-art{max-width:340px; margin:0 auto;}
+}
+
+/* ============ MARQUEE (fields ticker) ============ */
+.marquee{background:var(--ink); color:var(--paper); padding:16px 0; overflow:hidden; white-space:nowrap;}
+.marquee-track{display:inline-flex; gap:44px; animation:scroll-left 32s linear infinite; padding-left:44px;}
+.marquee span{font-family:var(--mono); font-size:13.5px; letter-spacing:.06em; opacity:.85; display:inline-flex; align-items:center; gap:44px;}
+.marquee span::after{content:"●"; color:var(--amber); font-size:8px;}
+@keyframes scroll-left{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+/* ============ SUBJECTS ============ */
+.subjects-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+.subject-card{
+  background:var(--white); border-radius:var(--radius); padding:26px 22px 24px;
+  box-shadow:var(--shadow-sm); position:relative; overflow:hidden;
+  border-top:5px solid var(--accent, var(--teal));
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.subject-card:hover{transform:translateY(-5px); box-shadow:var(--shadow);}
+.subject-icon{
+  width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:color-mix(in srgb, var(--accent, var(--teal)) 16%, white); margin-bottom:16px;
+}
+.subject-icon svg{width:24px; height:24px; color:var(--accent, var(--teal));}
+.subject-card h3{font-size:18px; font-weight:600;}
+.subject-card p{margin-top:8px; font-size:14px; color:var(--ink-soft); line-height:1.5;}
+.subject-count{margin-top:16px; font-family:var(--mono); font-size:12px; color:var(--ink-soft); display:flex; align-items:center; gap:6px;}
+.subject-count b{color:var(--ink); font-weight:600;}
+
+@media (max-width:920px){.subjects-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.subjects-grid{grid-template-columns:1fr;}}
+
+/* ============ COURSES ============ */
+.section-alt{background:var(--white); position:relative;}
+.courses-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.course-card{
+  background:var(--paper); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm);
+  transition:transform .18s ease, box-shadow .18s ease; position:relative;
+}
+.course-card:hover{transform:translateY(-5px); box-shadow:var(--shadow);}
+.course-thumb{position:relative; height:170px; overflow:hidden;}
+.course-tag{
+  position:absolute; top:12px; left:12px; background:var(--white); font-family:var(--mono); font-size:11px;
+  padding:5px 10px; border-radius:999px; font-weight:600; letter-spacing:.03em;
+}
+.course-body{padding:20px 20px 22px;}
+.course-body h3{font-size:17px; font-weight:600; line-height:1.35;}
+.course-meta{display:flex; align-items:center; gap:8px; margin-top:12px;}
+.course-avatar{width:26px; height:26px; font-size:9px;}
+.course-meta span{font-size:13.5px; color:var(--ink-soft);}
+.course-foot{display:flex; align-items:center; justify-content:space-between; margin-top:16px; padding-top:16px; border-top:1px dashed var(--line);}
+.course-rating{display:flex; align-items:center; gap:5px; font-size:13.5px; font-weight:600;}
+.course-rating svg{width:15px; height:15px; color:var(--amber);}
+.course-price{font-family:var(--mono); font-weight:600; font-size:14.5px;}
+.course-price s{color:var(--ink-soft); font-weight:400; margin-right:6px; font-size:12.5px;}
+
+@media (max-width:920px){.courses-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.courses-grid{grid-template-columns:1fr;}}
+
+.courses-cta{text-align:center; margin-top:44px;}
+
+/* ============ FEATURES ============ */
+.features-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line); border-radius:var(--radius); overflow:hidden;}
+.feature-item{background:var(--paper); padding:34px 26px;}
+.feature-item b{display:block; font-family:var(--mono); font-size:32px; font-weight:600; color:var(--teal-ink);}
+.feature-item p{margin-top:10px; font-size:14.5px; color:var(--ink-soft);}
+@media (max-width:920px){.features-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.features-grid{grid-template-columns:1fr;}}
+
+/* ============ PROCESS ============ */
+.process{position:relative;}
+.process-row{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; position:relative;}
+.process-row::before{
+  content:""; position:absolute; top:26px; left:12%; right:12%; height:2px;
+  background:repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px);
+  z-index:0;
+}
+.process-step{position:relative; z-index:1;}
+.process-num{
+  width:52px; height:52px; border-radius:50%; background:var(--ink); color:var(--paper);
+  display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:600; font-size:18px;
+  margin-bottom:20px;
+}
+.process-step h3{font-size:17px; font-weight:600;}
+.process-step p{margin-top:8px; font-size:14px; color:var(--ink-soft);}
+@media (max-width:920px){.process-row{grid-template-columns:1fr 1fr; row-gap:40px;} .process-row::before{display:none;}}
+@media (max-width:560px){.process-row{grid-template-columns:1fr;}}
+
+/* ============ MENTORS ============ */
+.mentors-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+.mentor-card{text-align:center;}
+.mentor-photo{border-radius:16px; overflow:hidden; aspect-ratio:1/1; box-shadow:var(--shadow-sm); margin-bottom:16px;}
+.mentor-card h3{font-size:16.5px; font-weight:600;}
+.mentor-tag{display:inline-block; margin-top:6px; font-family:var(--mono); font-size:11.5px; color:var(--teal-ink); background:color-mix(in srgb, var(--teal) 14%, white); padding:4px 10px; border-radius:999px;}
+.mentor-card p{margin-top:10px; font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
+@media (max-width:920px){.mentors-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* ============ TESTIMONIALS ============ */
+.testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+.testi-card{background:var(--white); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow-sm); position:relative;}
+.testi-stars{display:flex; gap:3px; margin-bottom:16px;}
+.testi-stars svg{width:15px; height:15px; color:var(--amber);}
+.testi-card blockquote{font-family:var(--display); font-style:italic; font-size:17px; line-height:1.5; margin:0;}
+.testi-person{display:flex; align-items:center; gap:12px; margin-top:22px;}
+.testi-person .avatar{width:42px; height:42px; font-size:13px;}
+.testi-person b{display:block; font-size:14.5px;}
+.testi-person span{font-size:12.5px; color:var(--ink-soft);}
+@media (max-width:920px){.testi-grid{grid-template-columns:1fr;}}
+
+/* ============ FAQ ============ */
+.faq-list{max-width:760px;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%; background:none; border:none; text-align:left; padding:22px 4px; display:flex; align-items:center; justify-content:space-between;
+  font-family:var(--display); font-size:18px; font-weight:500; color:var(--ink); gap:20px;
+}
+.faq-q svg{width:20px; height:20px; flex-shrink:0; transition:transform .2s ease; color:var(--teal-ink);}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+.faq-a p{padding:0 4px 22px; color:var(--ink-soft); font-size:15px; max-width:640px;}
+
+/* ============ CTA BANNER ============ */
+.cta-banner{
+  background:var(--ink); color:var(--paper); border-radius:24px; padding:64px 56px; position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+}
+.cta-banner::before{
+  content:""; position:absolute; width:340px; height:340px; border-radius:50%; background:var(--teal); opacity:.18; filter:blur(10px);
+  right:-100px; top:-140px;
+}
+.cta-banner::after{
+  content:""; position:absolute; width:240px; height:240px; border-radius:50%; background:var(--amber); opacity:.16; filter:blur(10px);
+  left:-80px; bottom:-120px;
+}
+.cta-banner h2{font-size:clamp(26px,3.4vw,36px); max-width:460px; position:relative;}
+.cta-banner p{margin-top:12px; color:#B9C2D6; max-width:420px; position:relative;}
+.cta-form{display:flex; gap:10px; position:relative; flex-wrap:wrap;}
+.cta-form input{
+  padding:14px 18px; border-radius:999px; border:none; min-width:240px; font-size:14.5px; background:#28375A; color:var(--paper);
+}
+.cta-form input::placeholder{color:#8B96B3;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--paper-2); padding:70px 0 28px; margin-top:0;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.1fr; gap:40px;}
+.footer-about p{margin-top:14px; font-size:14px; color:var(--ink-soft); max-width:280px; line-height:1.6;}
+.footer-social{display:flex; gap:10px; margin-top:22px;}
+.footer-social a{width:36px; height:36px; border-radius:50%; background:var(--white); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm);}
+.footer-social svg{width:16px; height:16px;}
+.footer-col h4{font-family:var(--mono); font-size:12.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:16px;}
+.footer-col li{margin-bottom:11px; font-size:14.5px;}
+.footer-col a:hover{color:var(--teal-ink);}
+.footer-bottom{margin-top:56px; padding-top:24px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--ink-soft);}
+@media (max-width:920px){.footer-grid{grid-template-columns:1fr 1fr; row-gap:36px;}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+/* utility */
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .5s ease, transform .5s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#EEF1F4" stroke-width="2"><path d="M4 6.5C4 5 5.5 4 7.5 4c2 0 4.5 1 4.5 1s2.5-1 4.5-1C18.5 4 20 5 20 6.5v11C20 19 18.5 18 16.5 18c-2 0-4.5 1-4.5 1s-2.5-1-4.5-1C5.5 18 4 19 4 17.5v-11Z"/><path d="M12 5v13"/></svg>
+      </span>
+      Raqamli Ta'lim resurslari
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sohalar">Sohalar</a>
+      <a href="#kurslar">Kurslar</a>
+      <a href="#jarayon">Qanday ishlaydi</a>
+      <a href="#mentorlar">Mentorlar</a>
+      <a href="#sharhlar">Sharhlar</a>
+      <a href="#faq">Savollar</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#ro'yxat" class="btn btn-ghost" style="padding:10px 20px; font-size:14px;">Kirish</a>
+      <a href="#ro'yxat" class="btn btn-primary" style="padding:10px 20px; font-size:14px;">Bepul boshlash</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menyuni ochish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-spiral" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">O'zbekistondagi raqamli ta'lim maydoni</span>
+        <h1>Bilim olish endi <em>daftardagidek</em> oson</h1>
+        <p class="hero-lede">30 dan ortiq sohada, 500 dan ortiq video kursda — o'z vaqtingiz va sur'atingizda o'rganing. Amaliy topshiriqlar, mentor yordami va rasmiy sertifikat bilan.</p>
+        <div class="hero-cta">
+          <a href="#ro'yxat" class="btn btn-primary">Bepul ro'yxatdan o'tish</a>
+          <a href="#kurslar" class="btn btn-ghost">Kurslarni ko'rish</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>500+</b><span>video kurs</span></div>
+          <div class="stat"><b>45K+</b><span>faol o'quvchi</span></div>
+          <div class="stat"><b>120+</b><span>tajribali mentor</span></div>
+          <div class="stat"><b>4.8/5</b><span>o'rtacha baho</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <div><b>92%</b><span>kursni tugatish</span></div>
+        </div>
+        <div class="hero-photo-main art" style="--a1:#12A594;--a2:#0B4E47;--a3:#F5B700;--a4:#FF6B6B;" role="img" aria-label="Onlayn darsda ishtirok etayotgan o'quvchi">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8v6"/></svg></div>
+        </div>
+        <div class="hero-photo-2 art" style="--a1:#F5B700;--a2:#7A5B00;--a3:#12A594;--a4:#FF6B6B;" role="img" aria-label="Guruh loyihasi ustida ishlash">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><circle cx="17" cy="7" r="2.4"/><path d="M15.5 14.2c2.7.4 5 2.4 5 5.8"/></svg></div>
+        </div>
+        <div class="sticky hero-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12c4-8 12-8 16 0M4 12l4-3M4 12l4 3"/></svg>
+          eng sara mentorlar!
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Dasturlash</span><span>Matematika</span><span>Chet tillari</span><span>Fizika</span><span>Biznes va marketing</span><span>Dizayn</span><span>Biologiya</span><span>Sun'iy intellekt</span>
+    <span>Dasturlash</span><span>Matematika</span><span>Chet tillari</span><span>Fizika</span><span>Biznes va marketing</span><span>Dizayn</span><span>Biologiya</span><span>Sun'iy intellekt</span>
+  </div>
+</div>
+
+<!-- ============ SOHALAR ============ -->
+<section class="section" id="sohalar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sohalar</span>
+      <h2>O'zingizga yoqqan sohani tanlang</h2>
+      <p>Har bir soha bo'yicha boshlang'ich darajadan mutaxassis darajasigacha bo'lgan yo'nalishlar mavjud.</p>
+    </div>
+    <div class="subjects-grid">
+
+      <div class="subject-card reveal" style="--accent:var(--teal)">
+        <div class="subject-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg></div>
+        <h3>Dasturlash va IT</h3>
+        <p>Veb-dasturlash, mobil ilovalar, backend va ma'lumotlar bazasi asoslari.</p>
+        <div class="subject-count"><b>86</b> ta kurs</div>
+      </div>
+
+      <div class="subject-card reveal" style="--accent:var(--amber-ink)">
+        <div class="subject-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M4 10l4-6 4 6 4-6 4 6v10"/></svg></div>
+        <h3>Matematika</h3>
+        <p>Algebra, geometriya, analiz va abituriyentlar uchun tayyorlov kurslari.</p>
+        <div class="subject-count"><b>54</b> ta kurs</div>
+      </div>
+
+      <div class="subject-card reveal" style="--accent:var(--coral)">
+        <div class="subject-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/></svg></div>
+        <h3>Chet tillari</h3>
+        <p>Ingliz, koreys, nemis va rus tillarini nol darajadan o'rganish.</p>
+        <div class="subject-count"><b>63</b> ta kurs</div>
+      </div>
+
+      <div class="subject-card reveal" style="--accent:var(--teal)">
+        <div class="subject-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg></div>
+        <h3>Fizika</h3>
+        <p>Mexanika, elektr, termodinamika — tajribalar orqali tushuntiriladi.</p>
+        <div class="subject-count"><b>31</b> ta kurs</div>
+      </div>
+
+      <div class="subject-card reveal" style="--accent:var(--amber-ink)">
+        <div class="subject-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4l10-10 -4-4L3 13v4Z"/><path d="M14 6l4 4"/></svg></div>
+        <h3>Biznes va marketing</h3>
+        <p>Startap asoslari, raqamli marketing, sotuv va moliyaviy savodxonlik.</p>
+        <div class="subject-count"><b>72</b> ta kurs</div>
+      </div>
+
+      <div class="subject-card reveal" style="--accent:var(--coral)">
+        <div class="subject-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 5-5 4 4"/></svg></div>
+        <h3>Dizayn va ijod</h3>
+        <p>UI/UX, grafik dizayn, video montaj va foto tahrirlash asoslari.</p>
+        <div class="subject-count"><b>48</b> ta kurs</div>
+      </div>
+
+      <div class="subject-card reveal" style="--accent:var(--teal)">
+        <div class="subject-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 3-4 7-4 7s4-1 4-7Z"/><path d="M12 3c4 3 4 7 4 7s-4-1-4-7Z"/><path d="M12 10v11"/><path d="M8 21c1.5-2 6.5-2 8 0"/></svg></div>
+        <h3>Biologiya va tibbiyot</h3>
+        <p>Hujayra biologiyasi, anatomiya va tibbiyot institutlariga tayyorgarlik.</p>
+        <div class="subject-count"><b>27</b> ta kurs</div>
+      </div>
+
+      <div class="subject-card reveal" style="--accent:var(--amber-ink)">
+        <div class="subject-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></div>
+        <h3>Sun'iy intellekt</h3>
+        <p>Machine learning, ma'lumotlar tahlili va zamonaviy AI vositalari.</p>
+        <div class="subject-count"><b>39</b> ta kurs</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="section section-alt" id="kurslar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tavsiya etilgan</span>
+      <h2>Eng ko'p tanlangan kurslar</h2>
+      <p>O'quvchilarimiz orasida eng yuqori baholangan va tez-tez yakunlanadigan kurslar.</p>
+    </div>
+    <div class="courses-grid">
+
+      <div class="course-card reveal">
+        <div class="course-thumb art" style="--a1:#12A594;--a2:#0B4E47;--a3:#F5B700;--a4:#FF6B6B;">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg></div>
+          <span class="course-tag">Dasturlash</span>
+        </div>
+        <div class="course-body">
+          <h3>Noldan Full-Stack veb-dasturchi</h3>
+          <div class="course-meta">
+            <div class="course-avatar avatar" style="--a1:#12A594;--a2:#0B4E47;">AK</div>
+            <span>Aziz Karimov</span>
+          </div>
+          <div class="course-foot">
+            <span class="course-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>4.9</span>
+            <span class="course-price"><s>890 000</s>390 000 so'm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-thumb art" style="--a1:#FF6B6B;--a2:#8C2E2E;--a3:#F5B700;--a4:#12A594;">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/></svg></div>
+          <span class="course-tag">Chet tillari</span>
+        </div>
+        <div class="course-body">
+          <h3>IELTS 7.0: Intensiv tayyorgarlik</h3>
+          <div class="course-meta">
+            <div class="course-avatar avatar" style="--a1:#FF6B6B;--a2:#8C2E2E;">NY</div>
+            <span>Nilufar Yusupova</span>
+          </div>
+          <div class="course-foot">
+            <span class="course-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>4.8</span>
+            <span class="course-price">450 000 so'm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-thumb art" style="--a1:#F5B700;--a2:#7A5B00;--a3:#12A594;--a4:#FF6B6B;">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4l10-10 -4-4L3 13v4Z"/><path d="M14 6l4 4"/></svg></div>
+          <span class="course-tag">Biznes</span>
+        </div>
+        <div class="course-body">
+          <h3>Raqamli marketing va SMM</h3>
+          <div class="course-meta">
+            <div class="course-avatar avatar" style="--a1:#F5B700;--a2:#7A5B00;">BT</div>
+            <span>Bekzod Tursunov</span>
+          </div>
+          <div class="course-foot">
+            <span class="course-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>4.7</span>
+            <span class="course-price">320 000 so'm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-thumb art" style="--a1:#1B2A4A;--a2:#4A5773;--a3:#F5B700;--a4:#12A594;">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M4 10l4-6 4 6 4-6 4 6v10"/></svg></div>
+          <span class="course-tag">Matematika</span>
+        </div>
+        <div class="course-body">
+          <h3>Oliy matematika: to'liq kurs</h3>
+          <div class="course-meta">
+            <div class="course-avatar avatar" style="--a1:#1B2A4A;--a2:#4A5773;">SR</div>
+            <span>Shahzod Rahimov</span>
+          </div>
+          <div class="course-foot">
+            <span class="course-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>4.9</span>
+            <span class="course-price">280 000 so'm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-thumb art" style="--a1:#FF6B6B;--a2:#8C2E2E;--a3:#12A594;--a4:#F5B700;">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 5-5 4 4"/></svg></div>
+          <span class="course-tag">Dizayn</span>
+        </div>
+        <div class="course-body">
+          <h3>UI/UX dizayn: Figma bilan</h3>
+          <div class="course-meta">
+            <div class="course-avatar avatar" style="--a1:#FF6B6B;--a2:#8C2E2E;">MA</div>
+            <span>Madina Aliyeva</span>
+          </div>
+          <div class="course-foot">
+            <span class="course-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>4.8</span>
+            <span class="course-price">360 000 so'm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card reveal">
+        <div class="course-thumb art" style="--a1:#7A5B00;--a2:#1B2A4A;--a3:#F5B700;--a4:#12A594;">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg></div>
+          <span class="course-tag">Sun'iy intellekt</span>
+        </div>
+        <div class="course-body">
+          <h3>Machine Learning asoslari</h3>
+          <div class="course-meta">
+            <div class="course-avatar avatar" style="--a1:#7A5B00;--a2:#1B2A4A;">JN</div>
+            <span>Jasur Nazarov</span>
+          </div>
+          <div class="course-foot">
+            <span class="course-rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>4.9</span>
+            <span class="course-price">520 000 so'm</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="courses-cta reveal">
+      <a href="#ro'yxat" class="btn btn-ghost">Barcha 500+ kursni ko'rish</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section" id="afzallik">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nega aynan biz</span>
+      <h2>Har bir darsda sifat va qulaylik</h2>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feature-item">
+        <b>24/7</b>
+        <p>Istalgan vaqtda, istalgan qurilmadan darslarga kirish imkoniyati.</p>
+      </div>
+      <div class="feature-item">
+        <b>1:1</b>
+        <p>Mentor bilan shaxsiy maslahat va topshiriqlarni tekshirtirish.</p>
+      </div>
+      <div class="feature-item">
+        <b>100%</b>
+        <p>Kursni tugatgach rasmiy elektron sertifikat taqdim etiladi.</p>
+      </div>
+      <div class="feature-item">
+        <b>30+</b>
+        <p>Turli sohalar bo'yicha doimiy yangilanib turadigan dasturlar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section section-alt process" id="jarayon">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Qanday ishlaydi</span>
+      <h2>4 qadamda o'qishni boshlang</h2>
+    </div>
+    <div class="process-row reveal">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <h3>Ro'yxatdan o'tasiz</h3>
+        <p>Bir necha daqiqada bepul profil yarating va sohangizni belgilang.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <h3>Kursni tanlaysiz</h3>
+        <p>O'zingizga mos daraja va mentorli yo'nalishni tanlab oling.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <h3>Amaliyot qilasiz</h3>
+        <p>Video darslar, testlar va loyihalar orqali bilimni mustahkamlaysiz.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <h3>Sertifikat olasiz</h3>
+        <p>Kursni yakunlab, rasmiy sertifikatingizni yuklab olasiz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENTORS ============ -->
+<section class="section" id="mentorlar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Mentorlar</span>
+      <h2>Sohasining amaliyotchi mutaxassislari</h2>
+      <p>Har bir mentor o'z sohasida kamida 5 yillik amaliy tajribaga ega.</p>
+    </div>
+    <div class="mentors-grid">
+      <div class="mentor-card reveal">
+        <div class="mentor-photo art" style="--a1:#12A594;--a2:#0B4E47;--a3:#F5B700;--a4:#FF6B6B;" role="img" aria-label="Aziz Karimov">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+        </div>
+        <h3>Aziz Karimov</h3>
+        <span class="mentor-tag">Dasturlash</span>
+        <p>Senior dasturchi, 7 yillik tajriba, 12 000+ o'quvchini o'qitgan.</p>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-photo art" style="--a1:#FF6B6B;--a2:#8C2E2E;--a3:#F5B700;--a4:#12A594;" role="img" aria-label="Nilufar Yusupova">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+        </div>
+        <h3>Nilufar Yusupova</h3>
+        <span class="mentor-tag">Chet tillari</span>
+        <p>IELTS 8.5, xalqaro sertifikatlangan til o'qituvchisi.</p>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-photo art" style="--a1:#F5B700;--a2:#7A5B00;--a3:#12A594;--a4:#FF6B6B;" role="img" aria-label="Bekzod Tursunov">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+        </div>
+        <h3>Bekzod Tursunov</h3>
+        <span class="mentor-tag">Biznes</span>
+        <p>Marketing direktori, 3 ta startapni muvaffaqiyatga eltgan.</p>
+      </div>
+      <div class="mentor-card reveal">
+        <div class="mentor-photo art" style="--a1:#7A5B00;--a2:#1B2A4A;--a3:#F5B700;--a4:#12A594;" role="img" aria-label="Jasur Nazarov">
+          <div class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+        </div>
+        <h3>Jasur Nazarov</h3>
+        <span class="mentor-tag">Sun'iy intellekt</span>
+        <p>Data Scientist, xalqaro loyihalarda ML muhandisi sifatida ishlagan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section section-alt" id="sharhlar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sharhlar</span>
+      <h2>O'quvchilarimiz nima deydi</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+        </div>
+        <blockquote>"Full-Stack kursini tugatgach ishga joylashdim. Mentorning har bir topshiriqqa alohida sharhi juda foydali bo'ldi."</blockquote>
+        <div class="testi-person">
+          <div class="avatar" style="--a1:#12A594;--a2:#0B4E47;">DX</div>
+          <div><b>Diyorbek Xoliqov</b><span>Frontend dasturchi</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+        </div>
+        <blockquote>"IELTS kursidan so'ng 7.0 ball oldim. Darslar tushunarli va amaliy mashqlar juda ko'p edi."</blockquote>
+        <div class="testi-person">
+          <div class="avatar" style="--a1:#FF6B6B;--a2:#8C2E2E;">SQ</div>
+          <div><b>Sevinch Qodirova</b><span>Talaba</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg>
+        </div>
+        <blockquote>"Raqamli marketing kursi yordamida o'z kichik biznesim uchun ijtimoiy tarmoqlarni to'g'ri boshqarishni o'rgandim."</blockquote>
+        <div class="testi-person">
+          <div class="avatar" style="--a1:#F5B700;--a2:#7A5B00;">OM</div>
+          <div><b>Ozodbek Mirzayev</b><span>Tadbirkor</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ko'p beriladigan savollar</span>
+      <h2>Savolingiz bormi?</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">Kurslar qanday formatda o'tiladi?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><p>Barcha kurslar video darslar, amaliy topshiriqlar va testlar shaklida taqdim etiladi. Siz ularni istalgan vaqtda o'z sur'atingizda o'rganishingiz mumkin.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Sertifikat rasmiy hisoblanadimi?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><p>Ha, kursni muvaffaqiyatli tugatgan har bir o'quvchiga elektron imzo bilan tasdiqlangan sertifikat beriladi va uni rezyumeda ko'rsatish mumkin.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Kursni sotib olgandan keyin muddat cheklanadimi?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><p>Yo'q, sotib olingan kursga umrbod kirish huquqi beriladi, shu jumladan barcha kelajakdagi yangilanishlar ham bepul taqdim etiladi.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Mentor bilan qanday bog'lanaman?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><p>Har bir kurs ichida mentor bilan savol-javob bo'limi mavjud, shuningdek haftalik jonli efirlarda ham savollaringizga javob olishingiz mumkin.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Pulni qaytarib olish imkoniyati bormi?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><p>Kursni sotib olgandan so'ng 7 kun ichida agar mazmuni sizga mos kelmasa, to'liq mablag'ingizni qaytarib olishingiz mumkin.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="section" id="ro'yxat">
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <div>
+        <span class="eyebrow" style="color:#8FE9DD;">Bugun boshlang</span>
+        <h2 style="margin-top:12px;">Birinchi darsingiz — bizdan sovg'a</h2>
+        <p>Elektron pochtangizni qoldiring, sizga sohangizga mos bepul kirish darsini yuboramiz.</p>
+      </div>
+      <form class="cta-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Yuborildi ✓';">
+        <input type="email" placeholder="Elektron pochtangiz" required aria-label="Elektron pochta">
+        <button type="submit" class="btn btn-amber">Yuborish</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#top" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#EEF1F4" stroke-width="2"><path d="M4 6.5C4 5 5.5 4 7.5 4c2 0 4.5 1 4.5 1s2.5-1 4.5-1C18.5 4 20 5 20 6.5v11C20 19 18.5 18 16.5 18c-2 0-4.5 1-4.5 1s-2.5-1-4.5-1C5.5 18 4 19 4 17.5v-11Z"/><path d="M12 5v13"/></svg>
+          </span>
+          Raqamli Ta'lim resurslari
+        </a>
+        <p>O'zbekiston bo'ylab 45 000 dan ortiq o'quvchiga xizmat ko'rsatuvchi onlayn ta'lim platformasi.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sohalar</h4>
+        <ul>
+          <li><a href="#sohalar">Dasturlash</a></li>
+          <li><a href="#sohalar">Matematika</a></li>
+          <li><a href="#sohalar">Chet tillari</a></li>
+          <li><a href="#sohalar">Biznes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Platforma</h4>
+        <ul>
+          <li><a href="#kurslar">Kurslar</a></li>
+          <li><a href="#mentorlar">Mentorlar</a></li>
+          <li><a href="#sharhlar">Sharhlar</a></li>
+          <li><a href="#faq">Savol-javob</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Aloqa</h4>
+        <ul>
+          <li>info@raqamlitalim.uz</li>
+          <li>+998 71 200 00 00</li>
+          <li>Toshkent, O'zbekiston</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Raqamli Ta'lim resurslari. Barcha huquqlar himoyalangan.</span>
+      <span>Maxfiylik siyosati · Foydalanish shartlari</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// faq accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  const btn = item.querySelector('.faq-q');
+  const ans = item.querySelector('.faq-a');
+  btn.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
+    if (!isOpen) {
+      item.classList.add('open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+  });
+});
+
+// scroll reveal
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
